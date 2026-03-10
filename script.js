@@ -62,6 +62,16 @@ window.addEventListener('scroll', function() {
     navbar.style.background = 'rgba(20, 20, 20, 0.6)';
   }
   
+  // Show/hide navbar based on scroll direction
+  if (scrollTop > lastScrollTop && scrollTop > 100) {
+    // Scrolling down - hide navbar
+    navbar.style.transform = 'translateY(-100%)';
+  } else {
+    // Scrolling up - show navbar
+    navbar.style.transform = 'translateY(0)';
+  }
+  
+  navbar.style.transition = 'transform 0.3s ease';
   lastScrollTop = scrollTop;
 });
 
